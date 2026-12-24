@@ -1,0 +1,57 @@
+/* Design-review fixes layered over the original Tailwind build. */
+
+/* Sticky booking bar: phones and tablets only. On desktop the header already has the button. */
+@media (min-width: 1024px) {
+  .fixed.inset-x-0.bottom-0 { display: none; }
+  .flex.min-h-screen.flex-col.pb-24 { padding-bottom: 0; }
+}
+
+/* Thumb-sized tap targets (44px) for the mobile menu and footer links. */
+@media (max-width: 1023px) {
+  #site-menu a { min-height: 44px; display: inline-flex; align-items: center; }
+  /* Open phone menu: one stacked list instead of pills wrapping over 3 rows. */
+  #site-menu:not(.hidden) { flex-direction: column; gap: 2px; padding-bottom: 12px; }
+  #site-menu:not(.hidden) a { width: 100%; font-size: 1rem; }
+  footer ul a { display: inline-block; padding: 10px 0; }
+}
+
+/* Header: booking button sits at the right end of the menu row, vertically centred with the links. */
+@media (min-width: 1024px) {
+  #site-menu { align-items: center; }
+  #site-menu .nav-cta { margin-left: auto; }
+}
+
+/* Phone sticky booking bar: slides away while another booking button is on screen (see site.js). */
+.fixed.inset-x-0.bottom-0 { transition: transform 200ms ease-out; }
+.fixed.inset-x-0.bottom-0.cta-away { transform: translateY(110%); }
+@media (prefers-reduced-motion: reduce) { .fixed.inset-x-0.bottom-0 { transition: none; } }
+
+/* v2 "What feels familiar?" tiles: look and feel clickable. */
+.choose-tile { transition: transform 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out; }
+.choose-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.choose-arrow { color: #b5562b; font-size: 1.15em; transition: transform 150ms ease-out; }
+.choose-tile:hover, .choose-tile:focus-visible { transform: translateY(-2px); border-color: #1f3d32; background-color: #fff; box-shadow: 0 6px 16px rgba(31, 61, 50, 0.12); }
+.choose-tile:hover .choose-arrow, .choose-tile:focus-visible .choose-arrow { transform: translateX(4px); }
+.choose-tile:focus-visible { outline: 3px solid #b5562b; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .choose-tile, .choose-arrow { transition: none; } .choose-tile:hover { transform: none; } }
+
+/* Home hero photo: square, like Omer's live site. */
+.hero-photo { aspect-ratio: 1 / 1; object-fit: cover; }
+
+/* Fees page: price on the left, what you get on the right. */
+.fee-list { display: grid; gap: 24px; margin-top: 64px; }
+.fee-section { display: grid; gap: 24px; scroll-margin-top: 140px; }
+@media (min-width: 768px) { .fee-section { grid-template-columns: 17rem 1fr; gap: 40px; } }
+
+/* Meet Your Therapist: photo beside the introduction; each experience topic beside its text. */
+.about-experience article { display: grid; gap: 8px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--color-line-strong); }
+@media (min-width: 768px) {
+  .about-hero { grid-template-columns: 220px 1fr; }
+  .about-experience article { grid-template-columns: 20rem 1fr; gap: 48px; }
+}
+.about-list { list-style: disc; padding-left: 1.25rem; }
+.about-list li + li { margin-top: 8px; }
+
+/* message under the form's Send button */
+.form-status:not(:empty) { margin-top: 1rem; font-weight: 600; }
+.form-status a { text-decoration: underline; }
